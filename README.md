@@ -1,7 +1,7 @@
 # Mascota_AI
 To replace the smug vegan food sentients ruining what us and our mascotas eat
 
-File chronology:
+## File chronology:
 
 File 1: config.py (Purpose: The "Control Panel". Change fonts, colors, and default values here)
 
@@ -17,7 +17,8 @@ File 6: ui_panels.py (Purpose: The display areas (Results Text and Charts). Isol
 
 File 7: app.py (Purpose: The "Glue". It imports everything and puts the window together. Run this file)
 
-# How to navigate this structure:
+## How to navigate this structure:
+
 To change the appearance: Edit config.py.
 To change the math/rules: Edit logic_utils.py.
 To change charts: Edit visualizers.py.
