@@ -19,7 +19,7 @@ File 7: app.py (Purpose: The "Glue". It imports everything and puts the window t
 
 ## How to navigate this structure:
 
-To change the appearance: Edit config.py.
+To change the appearance: Edit config.py./
 To change the math/rules: Edit logic_utils.py.
 To change charts: Edit visualizers.py.
 To change the form layout: Edit ui_components.py.
