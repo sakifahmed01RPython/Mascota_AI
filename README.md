@@ -1,10 +1,8 @@
 # Mascota_AI
 To replace the smug vegan food sentients ruining what us and our mascotas eat 🦦
 
-## File chronology:
-
-**File 1**: config.py (Purpose: The "Control Panel". Change fonts, colors, and default values here)
-
+## File chronology:\
+**File 1**: config.py (Purpose: The "Control Panel". Change fonts, colors, and default values here)\
 **File 2**: logic_utils.py (Purpose: Business logic. This contains the math for validating inputs and the rules for generating text recommendations. Tailor the "AI" behavior here)
 
 **File 3**: ai_models.py (Purpose: Handles the loading and running of the Machine Learning models. Isolates the .pkl dependencies)
