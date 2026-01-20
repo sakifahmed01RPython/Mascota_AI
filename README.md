@@ -8,7 +8,7 @@ To replace the smug vegan food sentients ruining what us and our mascotas eat ðŸ
 **File 4**: visualizers.py (Purpose: All Matplotlib chart logic. If you want to change chart colors or add a Scatter plot, edit only this file)\
 **File 5**: ui_components.py (Purpose: The specific input widgets (Entry fields, Buttons). Isolate this to change the layout of the form)\
 **File 6**: ui_panels.py (Purpose: The display areas (Results Text and Charts). Isolate this to change how results are presented to the user)\
-**File 7**: app.py (Purpose: The "Glue". It imports everything and puts the window together. Run this file)\
+**File 7**: app.py (Purpose: The "Glue". It imports everything and puts the window together. Run this file)
 
 ## How to navigate this structure:
 
@@ -16,4 +16,4 @@ To change the appearance: Edit config.py.\
 To change the math/rules: Edit logic_utils.py.\
 To change charts: Edit visualizers.py.\
 To change the form layout: Edit ui_components.py.\
-To change result text: Edit ui_panels.py.\
+To change result text: Edit ui_panels.py.
