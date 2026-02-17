@@ -1,6 +1,12 @@
 # Mascota_AI
 To replace the smug vegan food sentients ruining what us and our mascotas eat 🦦. the best model is Random Forest.
 
+##Why Random Forest?
+
+**Handles Non-Linearity**: In pet food, relationships aren't straight lines. For example, increasing Fat improves Palatability up to a point, but then it might make the food greasy and reduce it. Random Forest handles these curves perfectly.
+**Robust to Noise**: Animal tasting data can be noisy (different dogs have different moods). Random Forest averages many "decision trees," making it stable.
+**Requires Less Data**: While Deep Learning needs millions of rows, Random Forest works surprisingly well with 500–2,000 rows.
+
 ## File chronology:
 **File 1**: config.py (Purpose: The "Control Panel". Change fonts, colors, and default values here)\
 **File 2**: logic_utils.py (Purpose: Business logic. This contains the math for validating inputs and the rules for generating text recommendations. Tailor the "AI" behavior here)\
