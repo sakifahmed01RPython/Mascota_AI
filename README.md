@@ -26,4 +26,4 @@ To change result text: Edit ui_panels.py.
 
 ## How to run this godforsaken file:
 
-run the python file app.py. Maybe? Who knows? May the slaves loose their purposes.....may thir lives be brief, their marriages cursed.
+run the python file app.py. Maybe? Who knows? May the slaves loose their purposes.....may their lives be brief, their marriages cursed.
