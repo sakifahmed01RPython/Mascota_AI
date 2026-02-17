@@ -5,7 +5,7 @@ To replace the smug vegan food sentients ruining what us and our mascotas eat �
 
 **Handles Non-Linearity**: In pet food, relationships aren't straight lines. For example, increasing Fat improves Palatability up to a point, but then it might make the food greasy and reduce it. Random Forest handles these curves perfectly.\
 **Robust to Noise**: Animal tasting data can be noisy (different dogs have different moods). Random Forest averages many "decision trees," making it stable.\
-**Requires Less Data**: While Deep Learning needs millions of rows, Random Forest works surprisingly well with 500–2,000 rows.\
+**Requires Less Data**: While Deep Learning needs millions of rows, Random Forest works surprisingly well with 500–2,000 rows.
 
 ## File chronology:
 **File 1**: config.py (Purpose: The "Control Panel". Change fonts, colors, and default values here)\
