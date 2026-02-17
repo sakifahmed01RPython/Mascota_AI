@@ -14,7 +14,6 @@ COLORS = {
     'text_light': '#7f8c8d'
 }
 
-# --- Fonts ---
 FONTS = {
     'h1': ('Arial', 24, 'bold'),
     'h2': ('Arial', 14, 'bold'),
@@ -23,16 +22,19 @@ FONTS = {
     'btn': ('Arial', 10, 'bold')
 }
 
-# --- Formulation Parameters (Label, Key, Min, Max, Default) ---
+# --- UPDATED: Full List of Parameters matching your CSV ---
 INPUT_FIELDS = [
-    ("Protein (%)", "protein", 15, 35, 25),
-    ("Fat (%)", "fat", 5, 20, 12),
-    ("Fiber (%)", "fiber", 2, 8, 4),
+    ("Crude Protein (%)", "crude_protein", 15, 45, 25),
+    ("Crude Oils & Fats (%)", "crude_oils_and_fats", 5, 25, 12),
+    ("Crude Fibre (%)", "crude_fibre", 2, 10, 4),
+    ("Crude Ash (%)", "crude_ash", 2, 12, 7),          # NEW
+    ("Calcium (%)", "calcium", 0.5, 2.5, 1.0),         # NEW
+    ("Phosphorus (%)", "phosphorus", 0.5, 2.0, 0.8),   # NEW
+    ("Energy (kcal/kg)", "energy", 3000, 4500, 3600), # NEW
     ("Moisture (%)", "moisture", 8, 12, 10),
     ("Cooking Temp (°C)", "cooking_temp", 80, 120, 100),
     ("Cooking Time (min)", "cooking_time", 10, 30, 20),
     ("Drying Temp (°C)", "drying_temp", 60, 90, 75)
 ]
 
-# Sample data
-SAMPLE_VALUES = ['28', '15', '3.5', '9', '95', '18', '70']
+SAMPLE_VALUES = ['35', '16', '3', '7', '1', '0.8', '3600', '10', '100', '20', '75']
