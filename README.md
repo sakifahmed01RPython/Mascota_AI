@@ -1,5 +1,5 @@
 # Mascota_AI
-To replace the smug vegan food sentients ruining what us and our mascotas eat 🦦
+To replace the smug vegan food sentients ruining what us and our mascotas eat 🦦. the best model is Random Forest.
 
 ## File chronology:
 **File 1**: config.py (Purpose: The "Control Panel". Change fonts, colors, and default values here)\
