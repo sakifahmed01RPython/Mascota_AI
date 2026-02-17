@@ -23,3 +23,7 @@ To change the math/rules: Edit logic_utils.py.\
 To change charts: Edit visualizers.py.\
 To change the form layout: Edit ui_components.py.\
 To change result text: Edit ui_panels.py.
+
+## How to run this godforsaken file:
+
+run the python file app.py. Maybe? Who knows? May the slaves loose their purposes.....may thir lives be brief, their marriages cursed.
