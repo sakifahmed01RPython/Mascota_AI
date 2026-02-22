@@ -1,0 +1,16 @@
+Column Name,Description
+Product Name,Name of product
+Company,Manufacturer
+Crude Protein (%),Protein %
+Crude Oils and Fats (%),Fats %
+Crude Fibre (%),Fiber %
+Crude Ash (%),Ash %
+Calcium (%),Calcium %
+Phosphorus (%),Phosphorus %
+Energy (kcal/kg),Energy kcal/kg
+Moisture (%),Moisture %
+Cooking Temp (C),Cooking Temp C
+Cooking Time (min),Cooking Time min
+Drying Temp (C),Drying Temp C
+Palatability Score (Target),Target Score (1-5)
+Quality Grade (Target),Target Grade (A/B/C)
