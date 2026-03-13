@@ -53,4 +53,5 @@ def get_recommendations(palatability_score, quality_grade):
     elif quality_grade == 'A':
         recommendations.append("Excellent Quality: This formulation meets high standards.")
         
+
     return recommendations
