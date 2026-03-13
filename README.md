@@ -1,5 +1,5 @@
 # Mascota_AI
-To replace the smug vegan food sentients ruining what us and our mascotas eat 🦦. the best model is Random Forest.
+To replace the smug vegan food sentients ruining what us and our mascotas eat 🦦. the best model is Random Forest.(Version 0)
 
 ## Why Random Forest?
 
@@ -26,5 +26,5 @@ To change result text: Edit ui_panels.py.
 
 ## How to run this godforsaken file:
 
-run the python file app.py. Maybe? Who knows? May the slaves loose their purposes.....may their lives be brief, their marriages cursed. Goon to Mamdani, you\
-wanker.
+run the python file app.py. Maybe? Who knows? May the slaves loose their purposes.....may their lives be brief, their marriages cursed.\
+
