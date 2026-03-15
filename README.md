@@ -26,16 +26,16 @@ To change result text: Edit ui_panels.py.
 
 ## How to run this godforsaken file:
 
-run the python file app.py. Maybe? Who knows? May the slaves loose their purposes.....may their lives be brief, their marriages cursed.\
+run the python file app.py. Maybe? Who knows? May the slaves loose their purposes.....may their lives be brief, their marriages cursed.
 
 ## For Version 1 testing:
 1.Generate a formulation with Budget $300.\
 Look at the Cost. It should be close to $300.\
 Manually increase Fat by 5% in the input box.\
-Click PREDICT.\
+Click PREDICT.
 
 Observe:\
 Did the Cost go up? (Yes, it should turn Red if it exceeds $300).\
 Did the Palatability go up? (Maybe, maybe not. If it doesn't, it confirms that your data says that specific fat increase isn't worth the money).\
-This gives you full control to "play God" with the formulation and see the trade-offs in real-time.\
+This gives you full control to "play God" with the formulation and see the trade-offs in real-time.
 
