@@ -4,6 +4,7 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![PyGAD](https://img.shields.io/badge/PyGAD-2.18.0-9cf)](https://pygad.readthedocs.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Logo.](https://www.linkedin.com/in/sakif-ahmed-079768194/overlay/Project/409959590/treasury/?profileId=ACoAAC2ssF0B6d-PxRYUvCzYfUe2taHnh9ca5I8&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_projects_details%3Bxb3noqonSNG0i3%2FHBT%2B42g%3D%3D)
 
 This project applies artificial intelligence to the complex world of pet food formulation. It features a dual-purpose application: a **predictive model** that estimates a recipe's palatability and quality grade, and an **"inverse designer"** powered by a genetic algorithm that can automatically generate new formulations to meet specific targets.
 
