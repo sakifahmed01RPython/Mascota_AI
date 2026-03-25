@@ -7,7 +7,7 @@
 
 This project applies artificial intelligence to the complex world of pet food formulation. It features a dual-purpose application: a **predictive model** that estimates a recipe's palatability and quality grade, and an **"inverse designer"** powered by a genetic algorithm that can automatically generate new formulations to meet specific targets.
 
-![Screenshot of the Pet Food AI Application](link_to_your_screenshot.png) *(Replace with a link to an actual screenshot)*
+![Screenshot of the Pet Food AI Application](https://media.licdn.com/dms/image/v2/D4E2DAQFe0dX6Q-B2vQ/profile-treasury-image-shrink_1280_1280/B4EZ0kIKhNGkAQ-/0/1774427613750?e=1775034000&v=beta&t=qza4ytvZ8RHGOcaOG38rDP2cLIWEbd7gCpS7RQPe3DY)
 
 ## ✨ The Problem
 
