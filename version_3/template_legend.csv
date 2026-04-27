@@ -1,0 +1,16 @@
+Column Name,Description
+COMPANY Flavor/Style,Name of product & Manufacturer
+,
+,Protein %
+,Fats %
+,Fiber %
+,Ash %
+,Calcium %
+,Phosphorus %
+,Energy kcal/kg
+,Moisture %
+,Cooking Temp C
+,Cooking Time min
+,Drying Temp C
+,Target Score (1-5)
+,Target Grade (A/B/C)
