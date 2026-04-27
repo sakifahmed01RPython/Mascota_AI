@@ -19,7 +19,6 @@ Clone the repository.
 Install required libraries:
 pip install pandas numpy scikit-learn joblib pygad
 Project Structure
-text
 
 petfood_ai/
 │
@@ -31,6 +30,9 @@ petfood_ai/
 ├── cost_config.py         # Costing rules for ingredients
 ├── wet_catfood_data.csv   # Your training data source
 └── unified_model.pkl       # (Generated) The trained AI model
+
+
+
 Quick Start
 1. Prepare Your Data
 Place your training data (CSV format) in the root folder and name it wet_catfood_data.csv.
