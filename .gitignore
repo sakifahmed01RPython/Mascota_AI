@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Models (large binary files — regenerate with train.py)
+models/*.pkl
+
+# Processed data (regenerate with train.py)
+data/processed/
+
+# OMC state
+.omc/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

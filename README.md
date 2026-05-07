@@ -1,41 +1,112 @@
-# Mascota_AI
-To replace the smug vegan food sentients ruining what us and our mascotas eat 🦦. the best model is Random Forest.(Version 0)
+# Pet Food AI Formulator
 
-## Why Random Forest?
+An AI-powered tool that generates optimal wet cat food formulas by balancing nutritional quality, palatability, and production cost. Built for pet food manufacturers seeking data-driven formulation decisions.
 
-**Handles Non-Linearity**: In pet food, relationships aren't straight lines. For example, increasing Fat improves Palatability up to a point, but then it might make the food greasy and reduce it. Random Forest handles these curves perfectly.\
-**Robust to Noise**: Animal tasting data can be noisy (different dogs have different moods). Random Forest averages many "decision trees," making it stable.\
-**Requires Less Data**: While Deep Learning needs millions of rows, Random Forest works surprisingly well with 500–2,000 rows.
+## Value Proposition
 
-## File chronology:
-**File 1**: config.py (Purpose: The "Control Panel". Change fonts, colors, and default values here)\
-**File 2**: logic_utils.py (Purpose: Business logic. This contains the math for validating inputs and the rules for generating text recommendations. Tailor the "AI" behavior here)\
-**File 3**: ai_models.py (Purpose: Handles the loading and running of the Machine Learning models. Isolates the .pkl dependencies)\
-**File 4**: visualizers.py (Purpose: All Matplotlib chart logic. If you want to change chart colors or add a Scatter plot, edit only this file)\
-**File 5**: ui_components.py (Purpose: The specific input widgets (Entry fields, Buttons). Isolate this to change the layout of the form)\
-**File 6**: ui_panels.py (Purpose: The display areas (Results Text and Charts). Isolate this to change how results are presented to the user)\
-**File 7**: app.py (Purpose: The "Glue". It imports everything and puts the window together. Run this file)
+Pet food companies spend weeks iterating on formulas through trial-and-error. This tool replaces that process with two ML models trained on 1,067 commercial wet cat food products:
 
-## How to navigate this structure:
+- **Quality Classifier** (XGBoost, F1=0.9647): Predicts FEDIAF/AAFCO-based quality grade (A/B/C) from macronutrient composition.
+- **Nutrition Score Regressor** (Gradient Boosting, RMSE=0.036, R²=0.997): Predicts a FEDIAF-aligned nutrition score (1–5) based on published feline dietary standards.
+- **Genetic Optimizer** (PyGAD, 100 generations): Finds the formula that maximizes the nutrition score while staying within a production cost budget.
 
-To change the appearance: Edit config.py.\
-To change the math/rules: Edit logic_utils.py.\
-To change charts: Edit visualizers.py.\
-To change the form layout: Edit ui_components.py.\
-To change result text: Edit ui_panels.py.
+## Honest Assessment of the Current Model
 
-## How to run this godforsaken file:
+The current models are trained entirely on **real nutritional data** from 1,067 commercial wet cat food products (protein, fat, carbohydrates, phosphorus, calories). No synthetic columns are used.
 
-run the python file app.py. Maybe? Who knows? May the slaves loose their purposes.....may their lives be brief, their marriages cursed.
+However, the target labels (`Target Grade`, `Target Score`) are derived from **FEDIAF 2025 and AAFCO 2023 nutritional guidelines** — not from actual feeding trials with cats. This means:
 
-## For Version 1 testing:
-1.Generate a formulation with Budget $300.\
-Look at the Cost. It should be close to $300.\
-Manually increase Fat by 5% in the input box.\
-Click PREDICT.
+- The model correctly identifies whether a formula meets published feline nutritional standards.
+- The model **does not** predict whether cats will actually prefer one formula over another.
+- Current confidence for nutritional compliance scoring: **~85%**.
+- Confidence for real palatability prediction: **not yet achievable** without feeding trial data.
 
-Observe:\
-Did the Cost go up? (Yes, it should turn Red if it exceeds $300).\
-Did the Palatability go up? (Maybe, maybe not. If it doesn't, it confirms that your data says that specific fat increase isn't worth the money).\
-This gives you full control to "play God" with the formulation and see the trade-offs in real-time.
+See `docs/ROADMAP_TO_REAL_ML.md` for the plan to reach 95% real-world confidence.
 
+## Two Modes of Operation
+
+### Inverse Design (Primary)
+
+Set a target nutrition score (1–5) and maximum production budget ($/ton). The genetic algorithm runs 100 generations and returns the optimal protein/fat/carb mix that hits your target within cost constraints.
+
+### Manual Prediction
+
+Enter specific formula parameters and instantly see the predicted quality grade, nutrition score, estimated production cost, and FEDIAF-based breakdown per nutrient.
+
+## Quality Labeling Methodology
+
+Quality grades use a composite scoring system aligned with **FEDIAF 2025** and **AAFCO 2023** for adult cat maintenance:
+
+| Nutrient | Ideal Range | Weight | Source |
+|---|---|---|---|
+| Protein | 25–80% DM | 0.35 | FEDIAF 2025 min 25%, obligate carnivore — higher is better |
+| Fat | 9–60% DM | 0.25 | FEDIAF 2025 min 9% |
+| Phosphorus | 120–400 mg/100kcal | 0.20 | Safe range; >600 mg risks kidney issues |
+| Carbohydrates | <15% ideal | 0.15 | Not required by FEDIAF; cats digest poorly |
+| Calories | 150–250 kcal/5.5oz | 0.05 | Typical wet food energy density |
+
+Grades assigned by percentile: top 35% = A, next 45% = B, bottom 20% = C.
+
+## Quick Start
+
+```bash
+git clone https://github.com/rulop2e/Mascota_AI.git
+cd Mascota_AI
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python train.py
+python -m src.app
+```
+
+> **Note:** Always activate `.venv` before running. The genetic optimizer (`pygad`) and ML libraries are installed inside it.
+
+Training takes approximately 6 seconds and produces two model files in `models/`.
+
+## Project Structure
+
+```
+Mascota_AI/
+├── src/
+│   ├── app.py                 # Main application (tkinter UI, macOS-style)
+│   ├── ai_models.py           # Model loading and prediction handler
+│   ├── genetic_optimizer.py   # PyGAD-based formula optimizer
+│   ├── config.py              # Input fields, FEDIAF-aligned ranges
+│   ├── cost_config.py         # Production cost coefficients ($/ton)
+│   ├── logic_utils.py         # Input validation
+│   └── _paths.py              # Path resolution
+├── training/
+│   ├── data_pipeline.py       # Data cleaning + FEDIAF/AAFCO label generation
+│   ├── train_quality.py       # Quality classifier (RF vs XGBoost vs LR)
+│   └── train_palatability.py  # Nutrition score regressor (RF vs GBR vs XGBoost)
+├── data/
+│   ├── raw/                   # Source dataset: 1,067 real commercial products
+│   └── processed/             # Labeled dataset (5 real features + 2 labels)
+├── models/                    # Trained model artifacts (.pkl)
+├── docs/
+│   ├── AAFCO_labeling.md      # Label methodology
+│   ├── FEDIAF_2025_guidelines.md  # Full FEDIAF 2025 nutrient tables
+│   └── ROADMAP_TO_REAL_ML.md  # Plan to reach 95% real-world confidence
+├── train.py                   # Single entry point: pipeline + training
+└── requirements.txt
+```
+
+## Model Performance
+
+| Model | Task | Metric | Value |
+|---|---|---|---|
+| XGBoost | Quality Grade (A/B/C) | F1 macro | 0.9647 |
+| Gradient Boosting | Nutrition Score (1–5) | RMSE | 0.036 |
+| Gradient Boosting | Nutrition Score (1–5) | R² | 0.997 |
+
+> High R² reflects that the score is a deterministic function of the input features (FEDIAF rules). Real palatability prediction requires feeding trial data — see roadmap.
+
+## Requirements
+
+- Python 3.9+
+- scikit-learn, pandas, numpy, joblib, xgboost
+- pygad (genetic optimization)
+- tkinter (standard Python — on macOS: `brew install python-tk@<version>`)
+
+## License
+
+MIT
